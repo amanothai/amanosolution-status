@@ -2,10 +2,19 @@ owner: amanothai
 repo: amanosolution-status
 
 sites:
-  - name: Parking Web (SIT)
-    url: https://sit.amanosolution.com/health
-  - name: Parking API (SIT)
-    url: https://sit-api.amanosolution.com/api/health
+  - name: Parking Web
+    url: https://app.amanosolution.com/health
+  - name: Parking API
+    url: https://api.amanosolution.com/health
+  # No public object at the root, so 403 from S3 is the healthy answer.
+  - name: Parking CDN
+    url: https://cdn.amanosolution.com
+    expectedStatusCodes:
+      - 403
+  # UAT until the production site is public. The slug keeps the history after the switch.
+  - name: Marketing Site (UAT)
+    slug: marketing-site
+    url: https://uat-www.amanosolution.com/health
   - name: Release CDN
     url: https://releases.amanosolution.com/health.txt
 
