@@ -6,6 +6,9 @@ sites:
     url: https://app.amanosolution.com/health
   - name: Parking API
     url: https://api.amanosolution.com/health
+  # Checked through the API, so this also goes down when the API does.
+  - name: Database
+    url: https://api.amanosolution.com/health/ready
   # No public object at the root, so 403 from S3 is the healthy answer.
   - name: Parking CDN
     url: https://cdn.amanosolution.com
